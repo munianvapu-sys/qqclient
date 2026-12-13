@@ -70,16 +70,16 @@ final class DemoStore {
     var unread = ["direct-1": 2, "group-1": 1]
     var messages: [String: [ChatMessage]] = [
         "direct-1": [
-            Self.message("要不要一起去喝咖啡？", by: "小羽", secondsAgo: 245),
-            Self.message("好呀，还是老地方？", by: "我", mine: true, secondsAgo: 162),
-            Self.message("嗯，靠窗给你留了个位置。", by: "小羽", secondsAgo: 90)
+            DemoStore.message("要不要一起去喝咖啡？", by: "小羽", secondsAgo: 245),
+            DemoStore.message("好呀，还是老地方？", by: "我", mine: true, secondsAgo: 162),
+            DemoStore.message("嗯，靠窗给你留了个位置。", by: "小羽", secondsAgo: 90)
         ],
-        "direct-2": [Self.message("书收到了，谢谢！", by: "方方", secondsAgo: 840)],
+        "direct-2": [DemoStore.message("书收到了，谢谢！", by: "方方", secondsAgo: 840)],
         "group-1": [
-            Self.message("周六天气不错，有人去爬山吗？", by: "陈一", secondsAgo: 600),
-            Self.message("我可以，九点见？", by: "林林", secondsAgo: 330)
+            DemoStore.message("周六天气不错，有人去爬山吗？", by: "陈一", secondsAgo: 600),
+            DemoStore.message("我可以，九点见？", by: "林林", secondsAgo: 330)
         ],
-        "group-2": [Self.message("下次想试试夜景。", by: "秋雨", secondsAgo: 7200)]
+        "group-2": [DemoStore.message("下次想试试夜景。", by: "秋雨", secondsAgo: 7200)]
     ]
 
     func inbox() -> [Conversation] {
