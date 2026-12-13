@@ -1,0 +1,65 @@
+name: WristQQ
+options:
+  deploymentTarget:
+    iOS: "26.0"
+    watchOS: "27.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+targets:
+  WristQQ:
+    type: application
+    platform: iOS
+    sources:
+      - Phone
+      - Shared
+    dependencies:
+      - target: WristQQWatch
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wristqq.client
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: build/Phone-Info.plist
+      properties:
+        CFBundleDisplayName: 腕上 QQ
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        UILaunchScreen: {}
+        NSLocalNetworkUsageDescription: 连接你配置的自托管消息网关。
+  WristQQWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - Watch
+      - Shared
+    info:
+      path: build/Watch-Info.plist
+      properties:
+        CFBundleDisplayName: 腕上 QQ
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: $(WRISTQQ_PHONE_ID)
+        WKRunsIndependentlyOfCompanionApp: true
+        NSLocalNetworkUsageDescription: 连接你配置的自托管消息网关。
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wristqq.client.watchkitapp
+        WRISTQQ_PHONE_ID: com.wristqq.client
+        TARGETED_DEVICE_FAMILY: "4"
+        "ARCHS[sdk=watchos*]": arm64
+        SKIP_INSTALL: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+schemes:
+  WristQQ:
+    build:
+      targets:
+        WristQQ: all
+
