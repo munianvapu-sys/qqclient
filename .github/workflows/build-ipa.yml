@@ -24,8 +24,22 @@ jobs:
       - name: Build iPhone and Watch apps
         run: |
           set -euo pipefail
-          xcodebuild -project WristQQ.xcodeproj -scheme WristQQ -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/WristQQ" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
-          bash scripts/package-ipa.sh "$RUNNER_TEMP/WristQQ/Build/Products/Release-iphoneos/WristQQ.app" "$RUNNER_TEMP/WristQQ-WatchBridge.ipa"
+          build_log="$RUNNER_TEMP/wristqq-build.log"
+          if xcodebuild -project WristQQ.xcodeproj -scheme WristQQ \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/WristQQ" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee "$build_log"; then
+            bash scripts/package-ipa.sh "$RUNNER_TEMP/WristQQ/Build/Products/Release-iphoneos/WristQQ.app" "$RUNNER_TEMP/WristQQ-WatchBridge.ipa"
+          else
+            status=$?
+            {
+              echo '### Xcode build errors'
+              echo '~~~text'
+              awk '/(^|[[:space:]])(fatal )?error:/ { print; if (++count == 25) exit }' "$build_log"
+              echo '~~~'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$status"
+          fi
       - uses: actions/upload-artifact@v6
         with:
           name: WristQQ-WatchBridge
