@@ -13,6 +13,7 @@ struct ThreadView: View {
     @State private var recalled: ChatMessage?
     @State private var pendingRecall: String?
     @State private var showRecall = false
+    @State private var showQuickReplies = false
     @State private var sending = false
     @State private var revision = 0
     @State private var scrollRequest = 0
@@ -74,13 +75,17 @@ struct ThreadView: View {
                 TextField("写消息", text: $draft)
                     .accessibilityLabel("消息内容")
                 if draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    Menu {
+                    Button {
+                        showQuickReplies = true
+                    } label: {
+                        Label("快捷回复", systemImage: "ellipsis.bubble")
+                            .labelStyle(.iconOnly)
+                    }
+                    .buttonStyle(.bordered)
+                    .confirmationDialog("快捷回复", isPresented: $showQuickReplies, titleVisibility: .visible) {
                         ForEach(["收到", "好的", "我稍后回复", "👍", "😊", "❤️"], id: \.self) { text in
                             Button(text) { draft = text }
                         }
-                    } label: {
-                        Image(systemName: "ellipsis.bubble")
-                            .accessibilityLabel("快捷回复")
                     }
                 } else {
                     Button {
